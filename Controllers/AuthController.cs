@@ -12,7 +12,7 @@ using System.Threading.Tasks;
 public class AuthController : ControllerBase
 {
     private readonly GameDbContext _context;
-    private readonly string _jwtKey = "SUPER_SECRET_KEY_CHANGE_THIS";
+    private readonly string _jwtKey = "FAILE_SUPER_SECRET_KEY_2026_SECURE_TOKEN_12345";
 
     public AuthController(GameDbContext context)
     {

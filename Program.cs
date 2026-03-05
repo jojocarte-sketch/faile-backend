@@ -10,7 +10,10 @@ builder.Services.AddDbContext<GameDbContext>(options =>
     options.UseSqlite("Data Source=faile.db"));
 
 // JWT
-var key = Encoding.ASCII.GetBytes("SUPER_SECRET_KEY_CHANGE_THIS");
+var key = Encoding.ASCII.GetBytes(
+    Environment.GetEnvironmentVariable("JWT_KEY")
+    ?? "FAILE_SUPER_SECRET_KEY_2026_SECURE_TOKEN_12345"
+);
 
 builder.Services.AddAuthentication(options =>
 {
