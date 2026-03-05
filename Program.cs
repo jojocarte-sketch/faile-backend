@@ -47,7 +47,15 @@ app.UseAuthorization();
 app.MapControllers();
 
 
-// 🔥 IMPORTANT POUR RAILWAY
+// 🔥 CRÉE LA BASE DE DONNÉES AUTOMATIQUEMENT
+using (var scope = app.Services.CreateScope())
+{
+    var db = scope.ServiceProvider.GetRequiredService<GameDbContext>();
+    db.Database.EnsureCreated();
+}
+
+
+// 🔥 PORT RAILWAY
 var port = Environment.GetEnvironmentVariable("PORT") ?? "8080";
 app.Urls.Add($"http://*:{port}");
 
